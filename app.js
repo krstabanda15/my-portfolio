@@ -149,10 +149,10 @@ const defaultContent = {
   ],
   education: [
     {
-      role: "Bachelor of Science in Information Technology",
+      role: "Bachelor of Science in Information System",
       period: "Fourth-year undergraduate",
       description:
-        "Currently pursuing the BSIT program at the University of Negros Occidental - Recoletos.",
+        "Currently pursuing the BSIS program at the University of Negros Occidental - Recoletos.",
     },
     {
       role: "Secondary — High School Diploma",
