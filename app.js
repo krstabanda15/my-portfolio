@@ -325,9 +325,22 @@ function renderStats() {
     .join("");
 }
 
+let activeProjectFilter = "all";
+
+function getProjectCategory(project) {
+  const type = String(project.type || "").toLowerCase();
+  if (/e[ -]?commerce|ecommerce/.test(type)) return "ecommerce";
+  if (/game/.test(type)) return "games";
+  if (/mobile|app/.test(type) && !/web application/.test(type)) return "mobile";
+  return "websites";
+}
+
 function renderProjects() {
   const list = document.getElementById("projects-list");
-  list.innerHTML = content.projects
+  const projects = content.projects.filter((project) =>
+    activeProjectFilter === "all" || getProjectCategory(project) === activeProjectFilter
+  );
+  list.innerHTML = projects.length ? projects
     .map(
       (project) => `
         <div class="col-md-6">
@@ -351,8 +364,20 @@ function renderProjects() {
         </div>
       `,
     )
-    .join("");
+    .join("") : `<div class="col-12"><p class="project-empty">No projects in this category yet.</p></div>`;
 }
+
+document.getElementById("project-filters").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-project-filter]");
+  if (!button) return;
+  activeProjectFilter = button.dataset.projectFilter;
+  document.querySelectorAll("#project-filters [data-project-filter]").forEach((filterButton) => {
+    const isActive = filterButton === button;
+    filterButton.classList.toggle("is-active", isActive);
+    filterButton.setAttribute("aria-pressed", String(isActive));
+  });
+  renderProjects();
+});
 
 function renderSkills() {
   const list = document.getElementById("skills-list");
